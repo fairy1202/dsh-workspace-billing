@@ -1,0 +1,6 @@
+- insert:
+    - id: workspace-billing
+      name: '@local/dsh-workspace-billing'
+      config:
+        timeAwarePricing: true
+        priceOverrides: {}

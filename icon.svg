@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+  <defs>
+    <linearGradient id="wb-ledger-bar" x1="22" y1="12" x2="30" y2="31" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5B82EF"/>
+      <stop offset="1" stop-color="#335ECF"/>
+    </linearGradient>
+  </defs>
+  <rect x="5.5" y="23.2" width="5.2" height="7.3" rx="1.7" fill="#A9BDFF"/>
+  <rect x="14.2" y="17.4" width="5.2" height="13.1" rx="1.7" fill="#6B8EF2"/>
+  <rect x="22.9" y="12.8" width="5.2" height="17.7" rx="1.7" fill="url(#wb-ledger-bar)"/>
+  <circle cx="26.7" cy="9.6" r="5.1" fill="#F3B54A" stroke="#ffffff" stroke-width="1.4"/>
+  <path d="M24.6 7.7 26.7 10.1l2.1-2.4M26.7 10.1v3.2M24.9 10.5h3.6" stroke="#ffffff" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

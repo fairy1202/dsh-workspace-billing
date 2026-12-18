@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Workspace billing",
+    "description": "Summarizes model token usage recorded in local DSH session logs by workspace on this computer and estimates the cost in CNY. Open Workspace billing from the sidebar for totals, time-range filters, workspace rankings, session details, and the prices used for each model. Select one or more workspaces to hide them together; hidden workspaces move to a separate Hidden workspaces list where you can show them individually or together, and they still count in the overview. It reads local session logs only, uploads no data, and makes no model calls. The default reference is DeepSeek’s official peak/off-peak prices; this is an estimate, not an invoice."
+  }
+}
