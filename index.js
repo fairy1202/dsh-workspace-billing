@@ -293,12 +293,26 @@ async function collectReport(ctx, { range, now, pricing, cache }) {
 
   let workspaceRecords = []
   try {
-    workspaceRecords = ctx.workspaceRegistry.list().map(workspace => ({
-      id: workspace.id,
-      title: workspace.title,
-      path: workspace.path,
-      sessionIds: [...workspace.sessionIds],
-    }))
+    const registry = ctx.workspaceRegistry
+    workspaceRecords = registry.list().map(workspace => {
+      let path = null
+      try {
+        // DSH 0.4 workspaces own environments; the main directory of the
+        // default environment replaces the removed Workspace.path field.
+        path = registry.environments.mainDirectory(workspace.defaultEnvironmentId)
+      } catch (error) {
+        warnings.push({
+          sessionId: `(workspace ${workspace.id})`,
+          message: errorMessage(error).slice(0, 500),
+        })
+      }
+      return {
+        id: workspace.id,
+        title: workspace.title,
+        path,
+        sessionIds: [...workspace.sessionIds],
+      }
+    })
   } catch (error) {
     warnings.push({
       sessionId: '(workspace registry)',

@@ -162,7 +162,7 @@ test('manifest, locale metadata, README, and original icon are present and valid
   const patch = read('cordis.patch.yml')
   assert.equal(pkg.name, '@local/dsh-workspace-billing')
   assert.equal(pkg.type, 'module')
-  assert.equal(pkg.engines.dsh, '^0.3.0-rc.3')
+  assert.equal(pkg.engines.dsh, '^0.4.0-alpha.1')
   assert.equal(pkg.dsh.bundle.patch, './cordis.patch.yml')
   assert.equal(pkg.dsh.client.platform, 'web')
   assert.equal(pkg.dsh.client.immediately, true)

@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-workspace-billing",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Token usage and estimated cost by DSH workspace, read from local session logs.",
   "type": "module",
@@ -21,7 +21,7 @@
     "README.md"
   ],
   "engines": {
-    "dsh": "^0.3.0-rc.3"
+    "dsh": "^0.4.0-alpha.1"
   },
   "dsh": {
     "bundle": {

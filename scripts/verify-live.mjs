@@ -61,12 +61,16 @@ const persistence = loaded.map(item => ({
 
 const workspaceStore = path.join(os.homedir(), '.dsh', 'storages', 'workspace.json')
 let workspaceRecords = []
+const mainDirectoryById = new Map()
 if (fs.existsSync(workspaceStore)) {
   const state = JSON.parse(fs.readFileSync(workspaceStore, 'utf8'))
+  for (const [id, record] of Object.entries(state.tables.environments ?? {})) {
+    mainDirectoryById.set(id, record?.resources?.[0]?.path)
+  }
   workspaceRecords = Object.entries(state.tables.workspaces).map(([id, record]) => ({
     id,
     title: record.title,
-    path: record.path,
+    defaultEnvironmentId: record.defaultEnvironmentId,
     sessionIds: record.sessionIds,
   }))
 }
@@ -125,6 +129,13 @@ const ctx = {
   workspaceRegistry: {
     list() {
       return workspaceRecords
+    },
+    environments: {
+      mainDirectory(id) {
+        const directory = mainDirectoryById.get(id)
+        if (typeof directory !== 'string') throw new Error(`Missing workspace environment ${id}`)
+        return directory
+      },
     },
   },
   storageDomain: {
